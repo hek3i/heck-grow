@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>heck.grow | Order Summary</title>
+  <meta
+    name="description"
+    content="Confirm your selected heck.grow plan, add the target link, and send the order details."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="order">
+  <div class="site-shell checkout-shell">
+    <header class="checkout-topbar">
+      <a class="brand" href="index.html#pricing">
+        <span class="brand-mark">HG</span>
+        <span class="brand-copy">
+          <strong>heck.grow</strong>
+          <small>Order Summary</small>
+        </span>
+      </a>
+      <a class="button button-secondary" href="payment.html">Back to payment</a>
+    </header>
+
+    <main class="checkout-layout order-layout">
+      <section class="checkout-panel">
+        <p class="eyebrow">Order Summary</p>
+        <h1>Confirm your order details</h1>
+        <p class="checkout-lead">Review the package and add the Instagram delivery link.</p>
+        <p class="order-id-banner">Order ID: <strong data-order-id></strong></p>
+
+        <div class="summary-card" id="checkout-summary"></div>
+
+        <div class="security-note">
+          <strong>UTR received</strong>
+          <p>Your payment reference is attached to this order.</p>
+        </div>
+      </section>
+
+      <section class="checkout-panel form-panel">
+        <form
+          id="order-form"
+          class="order-form"
+          action="https://formsubmit.co/hek3iii@gmail.com"
+          method="POST"
+        >
+          <input type="hidden" id="form-subject" name="_subject" value="New heck.grow order">
+          <input type="hidden" id="form-next" name="_next" value="">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" class="hidden-field" tabindex="-1" autocomplete="off">
+          <input type="hidden" id="selected-plan" name="Selected plan" value="">
+          <input type="hidden" id="selected-package" name="Selected package" value="">
+          <input type="hidden" id="selected-amount" name="Amount paid" value="">
+          <input type="hidden" id="selected-upi-id" name="Paid to UPI" value="">
+          <input type="hidden" id="selected-order-id" name="Order ID" value="">
+          <input type="hidden" id="selected-transaction-id" name="Transaction ID / UTR" value="">
+          <input type="hidden" id="payment-confirmation" name="Payment confirmation source" value="">
+
+          <label class="field">
+            <span>Your name</span>
+            <input name="name" type="text" placeholder="Name used for this order" required>
+          </label>
+
+          <label class="field">
+            <span>Email for updates</span>
+            <input name="email" type="email" placeholder="you@example.com" required>
+          </label>
+
+          <label class="field">
+            <span>Instagram username</span>
+            <input name="Instagram username" type="text" placeholder="@username" required>
+          </label>
+
+          <label class="field">
+            <span>Profile or post link</span>
+            <input
+              id="target-link"
+              name="Target link"
+              type="text"
+              inputmode="url"
+              placeholder="https://instagram.com/..."
+              pattern="https?://(www\.)?instagram\.com/.+|instagram\.com/.+"
+              required
+            >
+          </label>
+
+          <label class="field">
+            <span>Anything to note?</span>
+            <textarea
+              name="Order notes"
+              rows="4"
+              placeholder="Delivery speed, profile notes, or post-specific instructions"
+            ></textarea>
+          </label>
+
+          <label class="field-checkbox">
+            <input type="checkbox" required>
+            <span>I confirm this order is ready for processing.</span>
+          </label>
+
+          <p class="payment-tip">The first live FormSubmit request may ask for one email confirmation.</p>
+
+          <button class="button button-primary checkout-submit" type="submit">Send order details</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

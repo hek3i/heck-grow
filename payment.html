@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>heck.grow | Secure UPI Checkout</title>
+  <meta
+    name="description"
+    content="Complete your heck.grow order using a dynamic UPI QR and continue to the order summary."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="payment">
+  <div class="site-shell checkout-shell">
+    <header class="checkout-topbar">
+      <a class="brand" href="index.html#pricing">
+        <span class="brand-mark">HG</span>
+        <span class="brand-copy">
+          <strong>heck.grow</strong>
+          <small>Secure UPI Checkout</small>
+        </span>
+      </a>
+      <a class="button button-secondary" href="index.html#pricing">Back to pricing</a>
+    </header>
+
+    <main class="checkout-layout">
+      <section class="checkout-panel checkout-hero-card">
+        <p class="eyebrow">UPI Checkout</p>
+        <h1>Paying to heck.grow <span class="amount-display loading" id="amount-text" data-checkout-amount></span></h1>
+        <p class="checkout-lead">Scan the QR or open your UPI app with the exact order amount.</p>
+
+        <div class="summary-card" id="checkout-summary"></div>
+
+        <div class="accepted-apps">
+          <span class="accepted-title">Accepted here</span>
+          <div class="app-badges">
+            <span class="app-badge app-logo"><img src="https://logosandtypes.com/wp-content/uploads/2024/05/fampay.svg" alt="FamApp"></span>
+            <span class="app-badge app-logo"><img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/phonepe-icon.png" alt="PhonePe"></span>
+            <span class="app-badge app-logo"><img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/google-pay-icon.png" alt="Google Pay"></span>
+            <span class="app-badge app-logo bhim-logo"><img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/bhim-app-icon.png" alt="BHIM"></span>
+            <span class="app-badge app-logo"><img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/amazon-pay-icon.png" alt="Amazon Pay"></span>
+          </div>
+        </div>
+
+        <div class="security-note">
+          <strong>Order ID</strong>
+          <p>Use this ID for payment reference and support.</p>
+        </div>
+      </section>
+
+      <section class="checkout-panel qr-panel">
+        <div class="qr-stage">
+          <div class="qr-orbit qr-orbit-one"></div>
+          <div class="qr-orbit qr-orbit-two"></div>
+          <div class="qr-card">
+            <span class="qr-payee">Paying to heck.grow</span>
+            <strong class="qr-price" data-checkout-amount></strong>
+            <span class="qr-package" data-checkout-package></span>
+            <span class="qr-order-id">Order ID: <strong data-order-id></strong></span>
+            <div class="upi-qr-wrap" id="upi-qr-wrap">
+              <img id="upi-qr-image" src="" alt="UPI payment QR code">
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-actions">
+          <a class="button button-primary pay-launch" id="pay-upi-button" href="#">Pay in UPI App</a>
+          <button class="button button-secondary" id="copy-upi-button" type="button">Copy payment details</button>
+        </div>
+
+        <p class="upi-id-line">
+          UPI ID: <strong data-upi-id></strong> | Order ID: <strong data-order-id></strong>
+        </p>
+
+        <form class="payment-confirm-form" id="payment-confirm-form">
+          <label class="field">
+            <span>12-digit UTR</span>
+            <input
+              id="transaction-id"
+              name="transaction_id"
+              type="text"
+              inputmode="numeric"
+              placeholder="Enter 12-digit UTR"
+              pattern="[0-9]{12}"
+              maxlength="12"
+              minlength="12"
+              required
+            >
+          </label>
+
+          <label class="field-checkbox">
+            <input type="checkbox" required>
+            <span>I have paid <strong data-checkout-amount></strong>.</span>
+          </label>
+
+          <p class="payment-tip">Enter the UTR exactly as shown in your app.</p>
+
+          <button class="button button-primary checkout-submit" type="submit">Continue to order summary</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="checkout.js"></script>
+</body>
+</html>

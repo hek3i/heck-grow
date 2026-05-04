@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>heck.grow | Order Received</title>
+  <meta
+    name="description"
+    content="Your heck.grow order summary has been sent successfully."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="thank-you">
+  <div class="site-shell checkout-shell">
+    <main class="thank-you-layout">
+      <section class="checkout-panel thank-you-card">
+        <p class="eyebrow">Order received</p>
+        <h1>Order submitted.</h1>
+        <p class="checkout-lead"><strong data-checkout-package></strong> for <strong data-checkout-amount></strong> has been recorded.</p>
+        <p class="order-id-banner">Order ID: <strong data-order-id></strong></p>
+
+        <div class="summary-card" id="checkout-summary"></div>
+
+        <div class="thank-you-actions">
+          <a class="button button-primary" href="https://ig.me/m/heck.grow" target="_blank" rel="noreferrer">Open Instagram DM</a>
+          <a class="button button-secondary" href="https://wa.me/919746544286" target="_blank" rel="noreferrer">WhatsApp support</a>
+          <a class="button button-secondary" href="index.html#pricing">Back to pricing</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="checkout.js"></script>
+</body>
+</html>
